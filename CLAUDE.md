@@ -78,16 +78,12 @@ runners, no extra CI setup needed).
 ## Test commands
 
 ```bash
-python3 tools/test_sequencer.py         # Unit tests for QSO state machine
-python3 tools/test_qrz.py               # Unit tests for ADIF/QRZ-API/logbook merge
-python3 tools/test_pipeline.py          # Unit tests for station.conf, decode storage, report, GFSK synth
-python3 tools/test_dashboard_js.py      # Unit tests for dashboard.py's embedded JS (callCountry), run via Node
-python3 -m py_compile bin/*.py tools/*.py
-bash -n bin/*.sh bin/seeq                # Bash syntax check
-# or just: make test — runs all of the above (also what CI runs)
+make test
 ```
 
-**Before commit:** run `make test` (or the suites + syntax checks individually) — every suite must be green, and per the TDD section above, any test added for this commit must have been red first.
+`make test` runs every suite plus the Python and Bash syntax checks, the same as CI. Run it before
+each commit. Every suite must be green, and per the TDD section above, any test added for the
+commit must have been red first.
 
 ## Releasing
 
@@ -96,8 +92,7 @@ unreleased. Don't hardcode "current version" here — it goes stale (this line o
 while the repo was already at v1.9.0). Check the real current version with `git describe --tags`
 or https://github.com/d4rkd0s/seeq/releases before bumping.
 
-1. Test gate first: `python3 -m py_compile bin/*.py tools/*.py`, `bash -n bin/*.sh bin/seeq`,
-   `python3 tools/test_sequencer.py` (must stay green).
+1. Test gate first: `make test` must be green.
 2. **Secrets/callsign sweep before anything touches origin** — this repo once had the operator's
    real callsign, grid locator, and a live `station.conf` exposed on GitHub for about a week
    before it was caught and scrubbed (2026-07-11 remediation: squashed history, force-pushed via
@@ -123,28 +118,11 @@ or https://github.com/d4rkd0s/seeq/releases before bumping.
 7. Verify server-side, not just locally — pull the pushed tag's tree via the GitHub API and grep
    raw file contents for the callsign/grid pattern above. Trust but verify what's actually public.
 
-## JS8 mode — in progress, read this before touching `bin/modes/js8/`
+## JS8 mode — in progress
 
-**Status as of 2026-07-26: mid-pivot. Nothing about JS8 is released.**
-
-What is on `master` today is a **wrapper** that drives JS8Call-improved (a third-party
-Qt GUI) over its TCP API. The control operator's decision on 2026-07-26 is that this is the wrong
-shape: **JS8 must be a full native SeeQ mode** — our own protocol implementation, tone
-generation, decoder and frontend, exactly as FT8 is ours. Not a remote control for
-someone else's application.
-
-The wrapper is deliberately kept, for now, as a **cross-check oracle**. JS8Call's
-`TX.FRAME` API event exposes the exact 79-tone channel-symbol sequence for any message,
-and with the rig set to `None` it will encode without transmitting — which makes every
-stage of our own modem verifiable bit-exactly, offline.
-
-- **[docs/js8/PROTOCOL.md](docs/js8/PROTOCOL.md)** — the full wire spec, extracted from
-  JS8Call's C++ source. **This is the artifact that makes JS8Call deletable.** Frame
-  geometry, CRC-12, LDPC(174,87), submode table, Varicode layouts, decoder pipeline,
-  plus the fork's own documentation errata.
-- **[docs/js8/NATIVE-PLAN.md](docs/js8/NATIVE-PLAN.md)** — the approved phased plan
-  (P0 spec → P1 encoder → P2 varicode → P3 synthesis → P4 decoder → P5 protocol →
-  P6 UI → P7 delete JS8Call → P8 first on-air TX), each phase with a gate.
+JS8 is unreleased and being rebuilt as a native SeeQ mode. Before touching `bin/modes/js8/`, read
+**[docs/js8/README.md](docs/js8/README.md)**: status, the wrapper's role, known traps, and the
+wrapper's weaker unkey guarantee.
 
 **Two hard rules from the control operator, both non-negotiable:**
 
@@ -163,27 +141,6 @@ enforces that anything not `"available"` stays out of `MODES`. Promoting JS8 at 
 means restoring the `MODES` entry *and* flipping the status — never just one.
 The `bin/modes/js8/` package still satisfies the pipeline/engine contract while gated,
 which is what keeps re-enabling it a one-line change rather than a re-integration.
-
-**Three facts that cost real time to discover — don't rediscover them:**
-
-- **The AppImage is pinned to v3.0.2, not the newer v3.0.3, on purpose.** v3.0.3 is
-  built against Ubuntu 24.04 libraries (`GLIBC_2.38`/`GLIBCXX_3.4.32`) and dies at the
-  dynamic linker on this station's Ubuntu 22.04. **CI cannot catch this** — its runner
-  has newer glibc than the station — which is why `vendor.host_can_run()` checks the
-  *running* host and `doctor.py`/`preflight()` surface it.
-- **JS8's TCP API port is 2442, not 2242.** The fork's own `docs/API.md` says 2242 in
-  both its prose and its telnet example; the source shows that is the *UDP* port.
-- **JS8 Normal is FT8's waveform.** Same 79 symbols, same 6.25 baud / 6.25 Hz spacing,
-  same Costas array, same 0/36/72 sync positions. It differs in payload encoding
-  (Varicode free text), in having **no Gray coding**, and in using plain
-  phase-continuous FSK rather than FT8's Gaussian-shaped GFSK.
-
-**Safety note specific to the wrapper:** while JS8Call owns the CAT port, SeeQ's unkey
-watchdog can only *ask* it to halt (`RIG.TX_HALT`) — a request to the very process being
-guarded. That is a genuinely weaker guarantee than FT8's detached
-`sleep N; rigctl T 0`, and it is documented in `bin/modes/js8/watchdog.py`, on the
-dashboard panel, and in the roadmap. **Going native removes this problem** — once SeeQ
-owns the modem, JS8 gets the same hardware-independent unkey guarantee FT8 has.
 
 ## Operating
 
@@ -209,5 +166,6 @@ bin/seeq stop                            # Force PTT release + shutdown
 
 - Use [.claude/agents/](/.claude/agents/) pre-prompts (docs-editor, ui-tweaker, engine-dev) — they embed safety rules and model pins
 - Read PREPROMPT.md + relevant skill file (rig-control, de19-interface, wsjtx-ft8, antenna-atu) before any work
+- The `~/Radio/...` paths in PREPROMPT.md exist on the radio machine only. Elsewhere read this repo's `MISSION.md` and skip the skill files; the safety rules still apply
 - Keep sessions short and scoped (one task per session)
 - Never edit TX safety paths without full tests + the control operator's review
