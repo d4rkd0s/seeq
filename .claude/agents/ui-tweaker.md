@@ -25,7 +25,7 @@ tools:
 1. Read `agents/PREPROMPT.md` + `tools/` for context (ft8synth.py, test_sequencer.py)
 2. Edit dashboard or CLI with a test case (mock data in `data/` if available)
 3. Test on dry-run port (8075 or alternate) with `COA_DRYRUN=1`
-4. Run `tools/test_sequencer.py` to verify no state-machine regression
+4. Run `make test` to verify no regression in any suite
 
 ## Test before commit
 
@@ -33,7 +33,7 @@ tools:
 python3 -m py_compile bin/dashboard.py bin/seeq
 bash -n bin/seeq bin/rx-loop.sh
 COA_DRYRUN=1 PORT=8075 timeout 5 bin/seeq start  # quick startup test
-python3 tools/test_sequencer.py                  # no state regressions
+make test                                        # the gate: every suite
 ```
 
 ## Example tasks

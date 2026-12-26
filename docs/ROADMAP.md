@@ -33,7 +33,7 @@ that context into files any fresh session reads in seconds.
 |---|------|-------|-------|
 | 2.1 | `CLAUDE.md` at repo root | H | Project map, safety absolutes (from agents/PREPROMPT.md), test commands, "never touch TX safety paths without tests" rule. |
 | 2.2 | `.claude/agents/` roles with cheap model pins | H | docs-editor + ui-tweaker pinned Haiku; engine work pinned Sonnet; each embeds the safety preprompt. |
-| 2.3 | `CONTRIBUTING.md` session-hygiene playbook | H | One task per session; run `tools/test_sequencer.py` before commit; keep sessions short; what belongs in an issue vs a session. |
+| 2.3 | `CONTRIBUTING.md` session-hygiene playbook | H | One task per session; run `make test` before commit; keep sessions short; what belongs in an issue vs a session. |
 
 **Acceptance:** a scoped fix (e.g., add a config option) completes in a fresh
 Haiku session for under $0.25.

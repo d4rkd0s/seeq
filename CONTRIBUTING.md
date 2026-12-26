@@ -10,7 +10,7 @@
    - **Haiku** (~$0.01/min cache-read) — docs, CLI UX, config, comments, small fixes
    - **Sonnet** (~$0.05/min) — state-machine features, integration testing, TX safety changes
    - **No AI** — merge PRs, run the test gate, troubleshoot your own installation
-4. **Test before you commit.** Run `tools/test_sequencer.py` and syntax checks (see [CLAUDE.md](CLAUDE.md)) — it's your gate.
+4. **Test before you commit.** Run `make test` (every suite plus the syntax checks, see [CLAUDE.md](CLAUDE.md)) — it's your gate.
 5. **TX safety chain is frozen code.** Watchdog, frequency read-back, PTT gates, attended-operation rules — these need **full test suite + the control operator's explicit review** before any change lands.
 
 ## Task types and where they belong
@@ -32,41 +32,37 @@
    - [agents/PREPROMPT.md](agents/PREPROMPT.md) — safety contract
    - Relevant skill file from `~/Radio/skills/` if you're touching hardware/audio
 2. **State your scope out loud** (in the session opening prompt): "Add a `--verbose` flag to `seeq` that prints per-slot decodes."
-3. **Check the test gate** (`python3 tools/test_sequencer.py`) to see what's already covered.
+3. **Check the test gate** (`make test`; the suites are listed in the `Makefile`) to see what's already covered.
 
 ## Workflow: write code, then test
 
 ```bash
 # 1. Make your change (edit bin/dashboard.py, tools/ft8synth.py, etc.)
 
-# 2. Syntax check
-python3 -m py_compile bin/*.py tools/*.py
-bash -n bin/*.sh bin/seeq
+# 2. Run the gate: syntax checks plus every unit suite
+make test
 
-# 3. Run unit tests
-python3 tools/test_sequencer.py
-
-# 4. Manual integration test if it's qso.py or state-machine work
+# 3. Manual integration test if it's qso.py or state-machine work
 COA_DRYRUN=1 bin/seeq start  # dry-run, no TX
 # (stop with Ctrl-C)
 
-# 5. Commit if all tests pass
+# 4. Commit if all tests pass
 git add bin/dashboard.py tools/some_module.py  # specific files, not -A
 git commit -m "Your message.
 
 Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>"
 
-# 6. Don't push; let the control operator review locally or open a PR for discussion
+# 5. Don't push; let the control operator review locally or open a PR for discussion
 ```
 
 ## PR expectations
 
-- **Tests pass:** `tools/test_sequencer.py` exit 0, syntax checks clean
+- **Tests pass:** `make test` exits 0
 - **No personal data at all** — no real callsign, grid square, or device path anywhere in a tracked file. Station identity lives only in `station.conf`, which is gitignored; examples use placeholders like `N0CALL`/`AA00`.
 - **No TX safety changes** unless fully scoped in the PR title + approved by the control operator
 - **One focused fix per PR.** If you're tempted to fix three unrelated things, open three PRs.
 - **Commit message format:** "Brief description. (Optional longer context.)"
-  - If it's a TX safety or state-machine change, add: "Tested with `test_sequencer.py`; the control operator review required."
+  - If it's a TX safety or state-machine change, add: "Tested with `make test`; the control operator review required."
 
 ## Cost tracking (optional but encouraged)
 

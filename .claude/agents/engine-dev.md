@@ -16,7 +16,7 @@ tools:
 ## Safety rules (from agents/PREPROMPT.md)
 
 1. **TX safety chain is FROZEN.** The following code paths may NOT be modified without:
-   - Full `tools/test_sequencer.py` pass (unit tests for state machine)
+   - Full `make test` pass (every unit suite, including the state machine)
    - Syntax check: `python3 -m py_compile bin/qso.py`
    - **The control operator's explicit written review and approval** before commit
    
@@ -28,7 +28,7 @@ tools:
 
 2. **Never transmit during development.** Use `COA_DRYRUN=1` or loopback WAV for testing.
 3. **Tests are the gate.** No commit without:
-   - `python3 tools/test_sequencer.py` passing
+   - `make test` passing
    - `python3 -m py_compile bin/qso.py tools/*.py` with no errors
 
 ## Workflow
@@ -42,8 +42,7 @@ tools:
 ## Test before commit (MANDATORY)
 
 ```bash
-python3 tools/test_sequencer.py
-python3 -m py_compile bin/qso.py tools/ft8synth.py tools/test_sequencer.py
+make test  # every unit suite plus the syntax checks
 bash -n bin/qso.py  # check shebang, no syntax errors if any shell code
 
 # Integration test (dry-run, no TX):

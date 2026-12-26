@@ -32,7 +32,7 @@ conversation. A Claude subscription capped this well below raw API price.
 Options in ascending order of cost:
 
 1. **No AI ($0).** It's ~2,500 lines of commented Python/bash with a test suite
-   (`tools/test_sequencer.py`). Hams have hacked far worse. PRs welcome.
+   (`make test`). Hams have hacked far worse. PRs welcome.
 2. **Local model ($0 + a GPU you may already own).** [Ollama](https://ollama.com) with a
    coding model (e.g. `qwen2.5-coder:14b` on 12 GB VRAM) handles small, well-scoped
    edits: "add a config option", "change a widget default". Expect to review its work

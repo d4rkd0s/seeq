@@ -118,7 +118,8 @@ rig ──USB audio──> PulseAudio ──parecord 12 kHz──> data/slot.wav
 The GFSK modulator (`tools/ft8synth.py`) is ~100 lines of numpy built from the
 FT8 spec (8-FSK, 6.25 baud, BT=2 Gaussian pulse, Costas sync), verified by
 loopback against `jt9` at DT 0.00. The sequencer's pure logic is unit-tested
-(`python3 tools/test_sequencer.py`).
+(`python3 tools/test_sequencer.py`); `make test` runs every suite and is the
+gate before a change is done.
 
 ## The dashboard
 

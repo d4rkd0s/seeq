@@ -84,7 +84,7 @@ Local models work best with explicit system context. Feed them:
 Example: editing `bin/qso.py` to add a config option.
 
 ```bash
-cat docs/CLAUDE.md agents/PREPROMPT.md bin/qso.py > /tmp/context.txt
+cat CLAUDE.md agents/PREPROMPT.md bin/qso.py > /tmp/context.txt
 ```
 
 Then paste `/tmp/context.txt` plus your task into your local-model editor (e.g., Claude Code running against `ollama` as the model, or a local UI like [Ollama Web UI](https://github.com/ollama-webui/ollama-webui)).
@@ -133,7 +133,7 @@ This runs:
 
 - Python syntax check (`py_compile`) on all `.py` files
 - Bash syntax check (`bash -n`) on all `.sh` files and `bin/seeq`
-- The unit test suite (`tools/test_sequencer.py`)
+- Every unit test suite listed in the `Makefile`
 
 If a local model wrote a patch and a test fails, **do not commit.** Fix the error, review the fix (don't re-feed it to the local model — re-read the broken code and understand what went wrong), and re-run `make test`.
 
@@ -151,7 +151,7 @@ ollama pull qwen2.5-coder:14b-instruct-q5_K_M
 **Feed context to the model:**
 
 ```bash
-cat docs/CLAUDE.md agents/PREPROMPT.md bin/qso.py > /tmp/ctx.txt
+cat CLAUDE.md agents/PREPROMPT.md bin/qso.py > /tmp/ctx.txt
 # Then paste /tmp/ctx.txt into your local-model editor along with:
 # "Add SNR_FLOOR config option to station.conf; load it in bin/qso.py parse_config()."
 ```
