@@ -4,7 +4,7 @@ test:
 	@echo "=== Python syntax check ==="
 	python3 -m py_compile bin/*.py tools/*.py
 	@echo "=== Bash syntax check ==="
-	bash -n bin/*.sh bin/coa bin/seeq
+	for f in bin/*.sh bin/coa bin/seeq; do bash -n "$$f" || exit 1; done
 	@echo "=== Unit tests ==="
 	python3 tools/test_sequencer.py
 	python3 tools/test_qrz.py
@@ -25,6 +25,7 @@ test:
 	python3 tools/test_bandpulse.py
 	python3 tools/test_band_plan.py
 	python3 tools/test_astro.py
+	python3 tools/test_syntax_gate.py
 
 selftest:
 	@echo "=== Running seeq selftest ==="
