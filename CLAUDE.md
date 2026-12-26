@@ -28,7 +28,7 @@ than about the code, it does not belong in a file here.
 
 ```
 bin/          seeq (entrypoint), rx-loop.sh, dashboard.py, qso.py, world_map.py
-tools/        ft8synth.py, test_sequencer.py, jt9_wisdom.dat (reference)
+tools/        ft8synth.py, test_*.py suites (jt9_wisdom.dat and *.wav are git-ignored local files)
 agents/       PREPROMPT.md (safety), role-specific pre-prompts
 data/         slot.wav, decodes/YYYY-MM-DD/HH.jsonl (rotated decode log), status.json
 docs/         ROADMAP.md (Phase 2 now), COST.md, LOCAL-MODELS.md (Phase 3)
@@ -84,6 +84,10 @@ make test
 `make test` runs every suite plus the Python and Bash syntax checks, the same as CI. Run it before
 each commit. Every suite must be green, and per the TDD section above, any test added for the
 commit must have been red first.
+
+It needs numpy and Node. On macOS two `TestHostCompatibility` tests in `tools/test_js8_vendor.py`
+always fail, because they check the host's glibc, and `make` stops there. Run the later suites with
+`make -i test` (its exit code means nothing), and take the green gate from Linux or CI.
 
 ## Releasing
 

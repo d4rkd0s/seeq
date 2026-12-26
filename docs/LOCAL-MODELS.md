@@ -144,7 +144,7 @@ If a local model wrote a patch and a test fails, **do not commit.** Fix the erro
 **Setup:**
 
 ```bash
-cd ~/Radio/ft8-claude
+# Run everything from the repo root (the folder with CLAUDE.md), wherever your clone lives.
 ollama pull qwen2.5-coder:14b-instruct-q5_K_M
 ```
 

@@ -42,15 +42,16 @@
 # 2. Run the gate: syntax checks plus every unit suite
 make test
 
-# 3. Manual integration test if it's qso.py or state-machine work
-COA_DRYRUN=1 bin/seeq start  # dry-run, no TX
-# (stop with Ctrl-C)
+# 3. Manual check of dashboard work: actions are logged, not executed (Ctrl-C stops it)
+COA_DRYRUN=1 python3 bin/dashboard.py 8075
+# qso.py has no dry-run mode and ignores COA_DRYRUN. Test sequencer work with
+# tools/test_sequencer.py and bin/seeq selftest, never by running the chaser.
 
 # 4. Commit if all tests pass
 git add bin/dashboard.py tools/some_module.py  # specific files, not -A
 git commit -m "Your message.
 
-Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>"
+Co-Authored-By: <assistant and model you used, if any> <noreply@example.com>"
 
 # 5. Don't push; let the control operator review locally or open a PR for discussion
 ```

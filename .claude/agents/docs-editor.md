@@ -30,9 +30,9 @@ tools:
 ## Test before commit
 
 ```bash
-markdown-lint CLAUDE.md CONTRIBUTING.md  # if available, else manual review
+markdownlint CLAUDE.md CONTRIBUTING.md  # if available, else manual review
 grep -inE "callsign|grid|/dev/serial|/home/[a-z]+" <files>  # verify no personal/real data
-git status | grep -v "^ M docs/"        # ensure only docs changed
+git status --short | grep -v "^ M docs/"  # ensure only docs changed
 ```
 
 ## Example tasks

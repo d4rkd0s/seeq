@@ -16,7 +16,7 @@ tools:
 ## Safety rules (from agents/PREPROMPT.md)
 
 1. **Never kill a live radio process.** If `bin/seeq start` is running, stop it with `bin/seeq stop`, not `pkill` or `kill -9`.
-2. **Test on alternate port.** Set `COA_DRYRUN=1 PORT=8075 bin/seeq start` to avoid interfering with the control operator's active session.
+2. **Test on alternate port.** Run the dashboard alone: `COA_DRYRUN=1 python3 bin/dashboard.py 8075`. Do not use `bin/seeq start` for this: it ignores `PORT`, sets the audio mixer, and leaves a real RX loop running in the background. If a station is running, test from a separate clone or worktree, because a starting dashboard clears `data/active-mode.json`.
 3. **TX safety chain is frozen.** Dashboard cannot edit QSO sequencer, watchdog, frequency read-back, or PTT verification logic.
 4. **Attended semi-automation only.** Never add auto-TX or unattended features.
 
@@ -30,10 +30,11 @@ tools:
 ## Test before commit
 
 ```bash
-python3 -m py_compile bin/dashboard.py bin/seeq
-bash -n bin/seeq bin/rx-loop.sh
-COA_DRYRUN=1 PORT=8075 timeout 5 bin/seeq start  # quick startup test
-make test                                        # the gate: every suite
+python3 -m py_compile bin/dashboard.py   # Python
+bash -n bin/seeq && bash -n bin/rx-loop.sh  # Bash (one file per bash -n)
+# quick startup test: serves on 8075, killed after 5 s ("Alarm clock" is the expected end)
+COA_DRYRUN=1 perl -e 'alarm shift; exec @ARGV' 5 python3 -u bin/dashboard.py 8075
+make test                                # the gate: every suite
 ```
 
 ## Example tasks
