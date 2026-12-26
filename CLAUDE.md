@@ -40,7 +40,8 @@ station.conf  Config (never commit; copy from station.conf.example, edit for you
 From `agents/PREPROMPT.md` — these are codified in the watchdog and frequency read-back chain:
 
 1. **Never key PTT / transmit autonomously.** TX out of scope unless the control operator's explicit go with announced duration.
-2. **Frequency read-back before every key-up** (`rigctl f` must match configured dial exactly).
+2. **Frequency read-back before every key-up** (`rigctl f` must match the configured dial within
+   `DIAL_TOLERANCE_HZ`: 100 Hz by default, set in `station.conf`).
 3. **Independent pre-armed unkey watchdog** (default 14 s, before every frame; fires even if main process dies).
 4. **Attended semi-automation only** — the control operator stays at the radio when chasing.
 5. **No hold on CAT serial port while WSJT-X runs.** Use PulseAudio for audio capture only.

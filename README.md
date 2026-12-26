@@ -46,8 +46,9 @@ Built-in rails, all enforced in code:
 - **Independent unkey watchdog** armed *before* every key-up (default 14 s; an
   FT8 frame is 12.64 s). Even if the main process dies mid-frame, the watchdog
   releases PTT.
-- **Frequency read-back before every key-up** — `rigctl f` must return exactly
-  the configured dial, or the frame is aborted without keying.
+- **Frequency read-back before every key-up** — `rigctl f` must be within
+  `DIAL_TOLERANCE_HZ` (100 Hz by default, set in `station.conf`) of the
+  configured dial, or the frame is aborted without keying.
 - **PTT release verified** after every frame; a stuck PTT aborts the session.
 - Same-frame **repeat cap** (default 6), per-target patience limit, and an
   absolute per-session TX frame budget.
