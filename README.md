@@ -159,6 +159,7 @@ Release. Full release notes: [github.com/d4rkd0s/seeq/releases](https://github.c
 
 | Version | Date | What shipped |
 |---|---|---|
+| [v2.7.2](https://github.com/d4rkd0s/seeq/releases/tag/v2.7.2) | 2026-12-26 | Comment only: the header of `bin/qso.py` now says TX aborts when the frequency read-back is outside `DIAL_TOLERANCE_HZ`, as the code already did |
 | [v2.7.1](https://github.com/d4rkd0s/seeq/releases/tag/v2.7.1) | 2026-12-26 | Fix: `make test` now syntax-checks every Bash script, not only the first (new test); agent files run the right check per language and no longer claim `qso.py` has a dry run; docs state the dial tolerance `qso.py` enforces |
 | [v2.7.0](https://github.com/d4rkd0s/seeq/releases/tag/v2.7.0) | 2026-07-29 | Chase a station you've never worked ahead of a familiar regular: already-logged callsigns now cost one priority tier plus a tunable dB penalty, so DX priority no longer parks the chaser on the same loud neighbour every session. JS8 marked In Development and made unselectable until its native rewrite is done |
 | [v2.6.2](https://github.com/d4rkd0s/seeq/releases/tag/v2.6.2) | 2026-07-26 | Fix: engine.json left a phantom PTT-on/mid-QSO state on the dashboard after an unclean exit (crash, power loss) — now reset to idle at every dashboard startup if qso.py isn't actually running |
@@ -166,13 +167,13 @@ Release. Full release notes: [github.com/d4rkd0s/seeq/releases](https://github.c
 | [v2.6.0](https://github.com/d4rkd0s/seeq/releases/tag/v2.6.0) | 2026-07-25 | Moon widget, logo, QRZ auto-sync default-on, Freq Lock auto-correct, decode-list country flags, mode chooser descriptions |
 | [v2.5.0](https://github.com/d4rkd0s/seeq/releases/tag/v2.5.0) | 2026-07-25 | SeeQ logo image assets |
 | [v2.4.0](https://github.com/d4rkd0s/seeq/releases/tag/v2.4.0) | 2026-07-25 | Mode roadmap descriptions (`MODE_INFO`) for the boot chooser |
-| [v2.3.0](https://github.com/d4rkd0s/seeq/releases/tag/v2.3.0) | 2026-07-25 | Sun/moon ephemeris math library |
 
 <details>
-<summary>Earlier releases (v1.0.0 – v2.2.0)</summary>
+<summary>Earlier releases (v1.0.0 – v2.3.0)</summary>
 
 | Version | Date | What shipped |
 |---|---|---|
+| [v2.3.0](https://github.com/d4rkd0s/seeq/releases/tag/v2.3.0) | 2026-07-25 | Sun/moon ephemeris math library |
 | [v2.2.0](https://github.com/d4rkd0s/seeq/releases/tag/v2.2.0) | 2026-07-25 | QRZ upload comment enrichment (SeeQ version + worked country) |
 | [v2.1.0](https://github.com/d4rkd0s/seeq/releases/tag/v2.1.0) | 2026-07-25 | DX-aware candidate ranking for normal (non-DX-only) chase mode |
 | [v2.0.1](https://github.com/d4rkd0s/seeq/releases/tag/v2.0.1) | 2026-07-25 | Fix: TX abort on harmless CAT read-back jitter, not just a real mistune |

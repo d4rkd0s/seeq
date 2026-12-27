@@ -4,7 +4,8 @@
 ATTENDED OPERATION ONLY: you are the licensed control operator, present at the
 station. Safety rails: every frame ~13.5 s keyed under an independent unkey
 watchdog; repeat cap on identical transmissions; frequency read-back verified
-before EVERY key-up; abort on any mismatch; PTT release verified after every frame.
+before EVERY key-up; abort if it is outside DIAL_TOLERANCE_HZ; PTT release verified
+after every frame.
 
 Usage: qso.py --max-qsos 1
 Events print to stdout (one line each) for live monitoring.
